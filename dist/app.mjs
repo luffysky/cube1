@@ -1,7 +1,7 @@
 const FAVORITES_KEY='snowrealm.favorites.v1';
 const RECENT_KEY='snowrealm.recent.v1';
-const VALID_IDS=new Set(['spinrealm','brickduel','52hunt','next-floor','zero-dodge','refract-maze','beat-overdrive','orbit-escape','gravity-reversal','territory-conquest']);
-const NAMES={spinrealm:'旋界',brickduel:'轉磚對戰','52hunt':'52 HUNT','next-floor':'NEXT FLOOR 下一層','zero-dodge':'零界閃避','refract-maze':'折光迷陣','beat-overdrive':'節奏超載','orbit-escape':'環域逃脫','gravity-reversal':'重力逆轉','territory-conquest':'領域爭奪'};
+const VALID_IDS=new Set(['spinrealm','brickduel','52hunt','next-floor','zero-dodge','refract-maze','beat-overdrive','orbit-escape','gravity-reversal','territory-conquest','zodiac-grand-prix']);
+const NAMES={spinrealm:'旋界',brickduel:'轉磚對戰','52hunt':'52 HUNT','next-floor':'NEXT FLOOR 下一層','zero-dodge':'零界閃避','refract-maze':'折光迷陣','beat-overdrive':'節奏超載','orbit-escape':'環域逃脫','gravity-reversal':'重力逆轉','territory-conquest':'領域爭奪','zodiac-grand-prix':'生肖狂飆'};
 const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 let favorites=new Set((Array.isArray(read(FAVORITES_KEY,[]))?read(FAVORITES_KEY,[]):[]).filter(id=>VALID_IDS.has(id)));
@@ -31,8 +31,8 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
 $('gameSearch')?.addEventListener('input',filterGames);
 $('clearFilters')?.addEventListener('click',()=>{currentFilter='all';$('gameSearch').value='';filterGames();});
 $('showFavorites')?.addEventListener('click',()=>{if(!$('games')){location.href='/?filter=favorites#games';return;}currentFilter='favorites';$('gameSearch').value='';filterGames();$('games').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
-document.querySelectorAll('[data-play]').forEach(link=>link.addEventListener('click',()=>{try{localStorage.setItem(RECENT_KEY,JSON.stringify({id:'spinrealm',at:Date.now()}));}catch{}}));
-function updateRecent(){const recent=read(RECENT_KEY,null);if($('continueSection'))$('continueSection').hidden=!(recent?.id==='spinrealm'&&Number.isFinite(recent.at));}
+document.querySelectorAll('[data-play]').forEach(link=>link.addEventListener('click',()=>{const id=link.dataset.play;if(!['spinrealm','zodiac-grand-prix'].includes(id))return;try{localStorage.setItem(RECENT_KEY,JSON.stringify({id,at:Date.now()}));}catch{}}));
+function updateRecent(){const recent=read(RECENT_KEY,null),section=$('continueSection');if(!section)return;const available=['spinrealm','zodiac-grand-prix'].includes(recent?.id)&&Number.isFinite(recent.at);section.hidden=!available;if(!available)return;const zodiac=recent.id==='zodiac-grand-prix',link=section.querySelector('[data-play]');$('continueTitle').textContent=zodiac?'再跑一圈？':'再轉一局？';if(link){link.href=zodiac?'/games/zodiac-grand-prix/':'/games/spinrealm/';link.dataset.play=recent.id;link.textContent=zodiac?'回到生肖狂飆 ↗':'回到旋界 ↗';}}
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>$((button.dataset.open)).showModal()));
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$((button.dataset.close)).close()));
 document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}}));
