@@ -1,0 +1,56 @@
+name: Deploy Zodiac Realtime (Cloudflare)
+# Owner-triggered only. Never deploy on push or pull_request.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_beta:
+        description: 'I verified Cloudflare plan/quotas and authorize enabling the limited Zodiac guest beta.'
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: zodiac-cloudflare-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_beta
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: realtime/zodiac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact tested release
+        run: node verify-release.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Deploy separate Zodiac Worker
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ZODIAC_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Cloudflare deployment credentials are not configured. Configure a scoped Zodiac token in GitHub Actions secrets."
+            exit 1
+          fi
+          npm run deploy | tee "$RUNNER_TEMP/zodiac-deploy.log"
+      - name: Verify deployed service and publish endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint=$(grep -Eo 'https://snowrealm-zodiac-realtime\.[a-zA-Z0-9-]+\.workers\.dev' "$RUNNER_TEMP/zodiac-deploy.log" | head -n 1 || true)
+          if [[ -z "$endpoint" ]]; then
+            echo "::error::No verified workers.dev endpoint in deployment output."
+            exit 1
+          fi
+          health=$(curl --fail --silent --show-error --retry 3 --max-time 15 "$endpoint/healthz" -H 'Origin: https://zodiac-grand-prix.vercel.app')
+          HEALTH="$health" node --input-type=module -e 'const h=JSON.parse(process.env.HEALTH);if(h.ok!==true||h.protocol!==1||h.release!=="0.12.0"||h.accepting!==true||h.admission!==true)throw Error("Unexpected health response")'
+          printf '### Zodiac room endpoint\n\n%s\n\nHealth PASS. Set this exact HTTPS root as ZODIAC_ROOM_URL in the Zodiac Vercel project and redeploy. Cross-device play remains to be verified.\n' "$endpoint" >> "$GITHUB_STEP_SUMMARY"

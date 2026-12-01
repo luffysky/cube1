@@ -1,0 +1,29 @@
+name: Zodiac Realtime CI
+on:
+  pull_request:
+    paths:
+      - 'realtime/zodiac/**'
+      - '.github/workflows/zodiac-realtime-ci.yml'
+      - '.github/workflows/deploy-zodiac-realtime.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'realtime/zodiac/**'
+      - '.github/workflows/zodiac-realtime-ci.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: realtime/zodiac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node verify-release.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm test

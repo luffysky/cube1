@@ -1,0 +1,3 @@
+# Zodiac V0.12 public realtime beta
+
+Exact Vercel-verified backend release in `realtime/zodiac/`. CI runs local workerd two-client and admission checks. The original SpinRealm Worker and its workflow remain unchanged. Deployment is intentionally manual, from main, with a confirmation input. Requires a scoped `ZODIAC_CLOUDFLARE_API_TOKEN` (or existing authorized `CLOUDFLARE_API_TOKEN`) and `CLOUDFLARE_ACCOUNT_ID` in GitHub Actions secrets. Existing token scope and billing plan are not known. No credentials committed. After health verification, configure `ZODIAC_ROOM_URL` for the standalone Zodiac Vercel project. No public service claim before a successful deployment, health and physical client verification. See `realtime/zodiac/DEPLOY-ZODIAC.md`.

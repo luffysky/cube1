@@ -1,0 +1,15 @@
+{
+  "name": "snowrealm-zodiac-realtime",
+  "version": "0.12.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test-worker.mjs",
+    "deploy": "wrangler deploy --var ROOMS_ENABLED:true"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "miniflare": "^4.0.0",
+    "esbuild": "^0.25.0"
+  }
+}
