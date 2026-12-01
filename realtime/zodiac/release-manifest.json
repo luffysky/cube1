@@ -1,0 +1,66 @@
+[
+  {
+    "path": "worker.mjs",
+    "sha256": "2bf0a711f061bbee855755ae13d3e765b9037cc24748cc7893cb980fb734db7c"
+  },
+  {
+    "path": "wrangler.toml",
+    "sha256": "f8ded1ba3f167565379f1551ac1ffea93bc644b610b49f44e05a5bb1cc7c0dae"
+  },
+  {
+    "path": "admission.js",
+    "sha256": "c12bb0c0e638d2ae9db004dae79c364c3bfd53e9436334644553eec337725a7c"
+  },
+  {
+    "path": "online-room.js",
+    "sha256": "e47cfb85ae379c5d69adf3bf43b4e5f2ac189cb857a4ae87d56fe533c9a52082"
+  },
+  {
+    "path": "online-protocol.js",
+    "sha256": "d89d1f721d79267bef4b67a977f4b4a7af670e60fd8bcee09daa18c88ed13470"
+  },
+  {
+    "path": "simulation.js",
+    "sha256": "f75bf37ef6f9463b748c54d281228e35c6690f45af64f93b7a8dd4726e3d433d"
+  },
+  {
+    "path": "collision.js",
+    "sha256": "aa2b9c511cfc59def2b1d57780b3f30220fdec9bb029638aad367d798a870502"
+  },
+  {
+    "path": "bridges.js",
+    "sha256": "89efd133628e56a64bd8e584ec830339b1d385190484dbb6a23608d1fb3937be"
+  },
+  {
+    "path": "environment.js",
+    "sha256": "8e9f14e009b46811028373029b1769069bdb0c0727eb995aea5557ad856b30c0"
+  },
+  {
+    "path": "race-mechanisms.js",
+    "sha256": "3dcbb4645c4cd99df5273d8a474d9cf899ab6ab4d80df15d3345c026e7564436"
+  },
+  {
+    "path": "qa-worker.mjs",
+    "sha256": "07aab5f0c7a112743989fb50b17ef964011614d235dd6acd9cacf293a0a5bc93"
+  },
+  {
+    "path": "qa-admission.mjs",
+    "sha256": "c89b5c231b9ca786fe030a8c5846c491a183b675923f7fcb8c0ddac31cb3df1f"
+  },
+  {
+    "path": "room-service.js",
+    "sha256": "39f7c329a791e7f4a61404b896b0226dd218d1033993c5dfc87f043fa0e0f25e"
+  },
+  {
+    "path": "test-worker.mjs",
+    "sha256": "302def38d5a62b2c1e8d42876d7d62af6a2698e3d0de4304f25624f5344cc268"
+  },
+  {
+    "path": "DEPLOY-ZODIAC.md",
+    "sha256": "cad0a1c71d167460324637c4d9ad0d23ed6894cdd5de3452b6f9b9863a3bc097"
+  },
+  {
+    "path": "package.json",
+    "sha256": "5fb519ba1480ae732e129ad30e282d2911afd13a59e96d9e3afdc7771fded17e"
+  }
+]

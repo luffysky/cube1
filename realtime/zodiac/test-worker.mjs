@@ -1,0 +1,1 @@
+import {admissionTests,serviceQA} from './qa-admission.mjs';import {workerQA} from './qa-worker.mjs';await serviceQA();console.log(JSON.stringify({admission:admissionTests,worker:await workerQA()},null,2));
