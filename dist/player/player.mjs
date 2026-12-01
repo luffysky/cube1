@@ -5,6 +5,7 @@ import { api, memberState, subscribeMember } from '../games/spinrealm/member-cli
 const games = [
   ['spinrealm', '旋界', '排位、對局與道具', 'spinrealm'],
   ['brickduel', '轉磚對戰', '冒險進度與雲端存檔', 'brickduel'],
+  ['zodiac-grand-prix', '生肖狂飆', '3D AI 競速與專屬技能練習', 'zodiac'],
   ['52hunt', '52 HUNT', '身分與對局', 'hunt'],
   ['next-floor', 'NEXT FLOOR 下一層', '探索進度', 'floor'],
   ['zero-dodge', '零界閃避', '生存紀錄'],
@@ -181,7 +182,7 @@ async function render() {
       cards(card('玩家',data.profile.nickname),card('旋界金幣',number.format(data.wallet.balance)),
         card('旋界排位分數',number.format(data.rank.rating)));
       view.append(node('h3','遊戲'));
-      cards(...games.slice(0,2).map(gameCard));
+      cards(...games.slice(0,3).map(gameCard));
     }
     if (version === renderVersion) status.textContent = '';
   } catch {

@@ -1,6 +1,6 @@
 /* Original SnowRealm Games offline shell. No libraries or runtime cache rules. */
 // Bump VERSION whenever a precached file changes. Install is all-or-nothing.
-const VERSION = '2026-11-24-v41';
+const VERSION = '2026-12-01-v42';
 const CACHE_PREFIX = 'snowrealm-games-shell-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -34,7 +34,7 @@ const ASSETS = [
   '/region-policies.mjs', '/region-policy-locales.mjs',
   '/assets/icon-192.png', '/assets/icon-512.png',
   '/assets/realm-mark.svg', '/assets/spinrealm-cover.svg', '/assets/brickduel-cover.svg',
-  '/assets/hunt-cover.svg', '/assets/floor-cover.svg',
+  '/assets/hunt-cover.svg', '/assets/floor-cover.svg', '/assets/zodiac-cover.svg',
   '/games/zero-dodge/engine.mjs', '/games/zero-dodge/game.mjs',
   '/games/refract-maze/engine.mjs', '/games/refract-maze/game.mjs',
   '/games/beat-overdrive/engine.mjs',
