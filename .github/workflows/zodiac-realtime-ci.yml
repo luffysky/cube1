@@ -27,3 +27,4 @@ jobs:
       - run: node verify-release.mjs
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - run: node qa-public-smoke.mjs --self-test
